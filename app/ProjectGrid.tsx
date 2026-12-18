@@ -45,7 +45,7 @@ const repositories = [
   {
     name: "ReleasePilot",
     href: "https://github.com/arjunkapoor19/ReleasePilot",
-    description: "A multi-agent release intelligence system that detects behavioral regressions, simulates runtime failures, and assesses deployment risks in AI agent systems.",
+    description: "A multi-agent release intelligence system that detects behavioral regressions, and assesses deployment risks in AI agent systems.",
     platform: "Python",
     tool: "Groq",
     symbol: [
@@ -65,7 +65,7 @@ const repositories = [
   {
     name: "AgentFlow",
     href: "https://github.com/arjunkapoor19/agentflow-customer-support",
-    description: "A modular multi-agent customer support system that automates intent classification, contextual memory retrieval, issue resolution, and escalation handling.",
+    description: "Mdular agentic customer support system that automates intent classification, issue resolution, and escalation handling.",
     platform: "Python",
     tool: "JSON",
     symbol: [
