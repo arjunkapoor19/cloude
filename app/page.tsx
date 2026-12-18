@@ -1,3 +1,7 @@
+import GameFooter from "./GameFooter";
+import NoidaTime from "./NoidaTime";
+import WorkHeading from "./WorkHeading";
+import Experience from "./Experience";
 import ResumeLink from "./ResumeLink";
 import MainNav from "./MainNav";
 import { Icon } from "./Icon";
@@ -5,24 +9,7 @@ import Tabs, { ViewSwitch } from "./Tabs";
 import Projects from "./Projects";
 import type { CSSProperties } from "react";
 
-const jobs = [
-  {
-    company: "LambdaTest",
-    role: "DevOps Engineer Intern",
-    dates: "Dec 2025 — Mar 2026",
-    summary: "Brought 23+ CloudFront distributions and S3 resources under Terraform management. Automated DNS changes for the move to TestMuAI.",
-  },
-  {
-    company: "CatalystIQ",
-    role: "Software Development Intern",
-    dates: "May 2025 — Sep 2025",
-    summary: "Built Python services and data pipelines for a recruiting platform, helping cut hiring cycle time by 65%.",
-  },
-];
-
 const email = "mailto:ak831@snu.edu.in";
-const social = "inline-flex items-center gap-1 font-medium hover:text-blue-700 hover:underline underline-offset-4";
-
 function Greeting() {
   const intro = "Hi, I'm";
   const name = "Arjun Kapoor";
@@ -61,8 +48,8 @@ export default function Home() {
         <section className="landing" aria-label="Introduction">
           <div className="view-controls">
             <MainNav>
-              <a href="#experience">Experience</a>
               <a href="#projects">Projects</a>
+              <a href="#experience">Experience</a>
             </MainNav>
             <ViewSwitch current="home" />
             <ResumeLink />
@@ -76,6 +63,7 @@ export default function Home() {
                 <a href={email}>Email me <Icon name="external" /></a>
                 <a href="https://github.com/arjunkapoor19">GitHub <Icon name="external" /></a>
                 <a href="https://www.linkedin.com/in/arjun-kapoor-8b540914b/">LinkedIn <Icon name="external" /></a>
+                <NoidaTime />
               </div>
               <a href={email} className="availability">
                 <span aria-hidden="true" />Open to work
@@ -83,31 +71,20 @@ export default function Home() {
             </div>
           </div>
           <div className="landing-controls">
-            <a href="#experience">Scroll <Icon name="down" /></a>
+            <a href="#projects">Scroll <Icon name="down" /></a>
           </div>
         </section>
 
         <div className="mx-auto max-w-6xl px-6 sm:px-12">
-          <section id="experience" className="scroll-mt-8">
-            <h2 className="border-b border-black/15 pb-5 text-2xl font-semibold tracking-tight">Experience</h2>
-            {jobs.map(job => (
-              <article key={job.company} className="grid gap-3 border-b border-black/10 py-7 md:grid-cols-[1fr_2fr_auto] md:gap-7">
-                <h3 className="text-xl font-semibold tracking-tight">{job.company}</h3>
-                <div>
-                  <p className="font-medium">{job.role}</p>
-                  <p className="mt-2 leading-relaxed text-zinc-600">{job.summary}</p>
-                </div>
-                <p className="pt-1 font-mono text-xs text-zinc-600">{job.dates}</p>
-              </article>
-            ))}
+          <section id="projects" aria-label="Projects" className="scroll-mt-8">
+            <Projects />
           </section>
-
-          <Projects />
-          <footer className="flex flex-wrap justify-between gap-4 py-8 text-sm">
-            <a className={social} href={email}>ak831@snu.edu.in <Icon name="external" /></a>
-            <a className={social} href="#top">Back to top <Icon name="up" /></a>
-          </footer>
+          <section id="experience" className="mt-24 scroll-mt-8 sm:mt-32">
+            <WorkHeading title="Experience" count={2} />
+            <Experience />
+          </section>
         </div>
+        <GameFooter />
       </main>
     </Tabs>
   );

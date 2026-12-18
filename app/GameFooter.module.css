@@ -1,0 +1,133 @@
+.footer {
+  margin: clamp(76px, 10vw, 144px) clamp(14px, 2vw, 24px) 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: #171717;
+  border-radius: 42px 42px 0 0;
+  box-shadow: 0 -8px 45px #251f1721, 0 -1px 5px #251f1709;
+}
+.contact {
+  max-width: 844px;
+  padding: 40px 32px 48px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 48px;
+}
+.contact h2 {
+  font: 400 clamp(26px, 2.5vw, 32px)/1.15 var(--serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.contact p {
+  max-width: 38ch;
+  margin-top: 15px;
+  line-height: 1.6;
+  color: #686762;
+}
+.contact nav { display: flex; flex-direction: column; align-items: flex-start; }
+.contact a {
+  color: #696864;
+  line-height: 1.5;
+  padding: 6px 0;
+}
+.contact a:hover { color: #111; text-decoration: underline; text-underline-offset: 4px; }
+
+.game {
+  position: relative;
+  height: clamp(300px, 30vw, 384px);
+  background: #deddd7;
+  isolation: isolate;
+  overflow: hidden;
+}
+.court {
+  position: absolute;
+  inset: 0;
+  background: url("/keep-up.svg") center bottom / auto 100% repeat-x;
+  outline: none;
+  pointer-events: none;
+}
+.game[data-phase="playing"] .court {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.game:is([data-phase="lost"], [data-phase="paused"]) .court { filter: blur(3px); }
+
+.paddle, .ball {
+  position: absolute;
+  left: 50%;
+  background: #111;
+  pointer-events: none;
+  box-shadow: 0 0 0 1.5px white, 0 3px 6px #0003;
+}
+.paddle {
+  bottom: 14%;
+  transform: translateX(-50%);
+  width: clamp(80px, 16%, 180px);
+  height: 10px;
+  border-radius: 6px;
+}
+.ball {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  bottom: calc(14% + 11px);
+  transform: translate(-50%, -50%);
+}
+.score, .pause {
+  position: absolute;
+  top: 12px;
+  border-radius: 99px;
+  color: white;
+  background: #171717ad;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 13px;
+}
+.score { right: 12px; pointer-events: none; }
+.pause { left: 12px; }
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 21px;
+  border-radius: 99px;
+  background: #101010;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 4px 14px #0003;
+  white-space: nowrap;
+}
+.play:hover, .pause:hover { background: #323232; }
+@media (prefers-reduced-motion: no-preference) {
+  .game[data-phase="ready"] .ball { animation: bounce .48s ease-out alternate infinite; }
+}
+@keyframes bounce {
+  from { transform: translate(-50%, 0); }
+  to { transform: translate(-50%, -30px); }
+}
+@media (max-width: 700px) {
+  .footer { border-radius: 32px 32px 0 0; }
+  .contact { grid-template-columns: auto 1fr; gap: 14px 44px; padding: 26px 20px 30px; }
+  .contact > div { grid-column: 1 / -1; }
+  .contact p { margin-top: 10px; }
+  .contact a { padding: 7px 0; }
+}
+
+@media (max-width: 800px), (pointer: coarse) {
+  .contact a { display: flex; align-items: center; min-height: 44px; }
+  .pause, .play { min-height: 44px; }
+  .pause { min-width: 72px; }
+  .game { height: clamp(220px, 82svh, 300px); }
+}
+@media (max-width: 360px) {
+  .footer { margin-inline: 8px; }
+  .contact { column-gap: 24px; padding-inline: 16px; }
+}

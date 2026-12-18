@@ -11,6 +11,8 @@
   --column: 720px;
 }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   background: var(--paper);
   color: var(--ink);
@@ -26,7 +28,8 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
   outline-offset: -2px;
 }
 .shell {
-  height: 100%;
+  position: absolute;
+  inset: 0;
   display: flex;
   background: var(--paper);
   aside {
@@ -122,7 +125,7 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
   .github { gap: 2px; }
   .github:hover { text-decoration: underline; text-underline-offset: 3px; }
   .open, .mobile-brand { display: none; }
-  @media (min-width: 801px) {
+  @media (min-width: 961px) {
     &.collapsed aside { display: none; }
     &.collapsed .open { display: grid; }
   }
@@ -216,7 +219,7 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
     .followups { animation: appear .3s .55s backwards; }
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 960px) {
     aside { display: none; }
     &.drawer aside { display: flex; position: absolute; inset: 0 auto 0 0; z-index: 2; width: min(84%, 290px); }
     .scrim { position: absolute; inset: 0; z-index: 1; background: #18150e55; }
@@ -224,7 +227,7 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
     .mobile-brand { display: block; font: 600 24px var(--serif); letter-spacing: -.05em; }
     .desktop-title { display: none; }
     .thread { padding-inline: 22px; }
-    .dock { padding: 8px 18px max(12px, env(safe-area-inset-bottom)); }
+    .dock { padding: 8px 18px 12px; }
   }
   @media (max-width: 560px) {
     header a { font-size: 13px; }
@@ -243,7 +246,8 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
 @keyframes appear { from { opacity: 0; transform: translateY(5px); } }
 
 .landing {
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: calc(100svh - var(--safe-top) - var(--safe-bottom));
   margin: 0 auto 4rem;
   padding-bottom: 12px;
   display: grid;
@@ -298,7 +302,7 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
 }
 #main-links a { padding: 11px 14px; font-size: 15px; border-radius: 10px; }
 #main-links a:hover { background: var(--paper); }
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .view-controls { padding: 12px 18px; gap: 12px; }
 }
 @media (max-width: 560px) {
@@ -363,17 +367,19 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
 .intro p a + a { color: #8060bd; border-color: #b7a0ed; }
 .intro p a:hover { border-bottom-style: solid; }
 .contact { justify-content: center; gap: 28px; margin-top: 28px; font-size: 15px; color: #525252; }
+.local-time { border-left: 1px solid var(--rule); padding-left: 28px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .landing-controls { justify-content: center; position: relative; min-height: 44px; color: #686868; }
 .landing-controls a { font-style: italic; }
 
 @media (max-width: 720px) {
-  .intro-wrap { padding-block: clamp(36px, 12svh, 112px); }
+  .intro-wrap { padding-block: clamp(12px, 50svh - 270px, 72px); }
   .availability { gap: 8px; font-size: 14px; }
   .availability span { width: 6px; height: 6px; }
-  .intro h1 { font-size: 12.4vw; }
+  .intro h1 { font-size: min(12.4vw, 72px); }
   .intro h1 > span { display: block; width: fit-content; margin: auto; }
   .intro p { max-width: 19em; font-size: clamp(17px, 4.8vw, 22px); }
-  .contact { font-size: 14px; gap: 5vw; }
+  .contact { flex-wrap: wrap; font-size: 14px; gap: 4px 5vw; margin-top: 16px; }
+  .local-time { flex-basis: 100%; padding-left: 0; border: 0; }
 }
 
 .tabs {
@@ -411,28 +417,88 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
 }
 .tabs .sun { width: 17px; height: 17px; color: var(--accent); }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .shell .desktop-title { display: none; }
 }
-@media (min-width: 801px) and (max-width: 960px) {
+@media (min-width: 961px) and (max-width: 1060px) {
   .shell:not(.collapsed) header .tabs { position: static; transform: none; margin-right: auto; }
+  .shell:not(.collapsed) header .github { display: none; }
+  .shell:not(.collapsed) header h1 { position: absolute; }
+  .shell:not(.collapsed) header { gap: 8px; padding-inline: 14px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 740px), (max-width: 960px) and (max-height: 520px) {
   .shell .mobile-brand, .shell header .github { display: none; }
   .shell header { justify-content: space-between; }
   .shell header h1 { position: absolute; }
   .view-controls .tabs { position: static; transform: none; }
 }
-@media (max-width: 480px) {
+@media (max-width: 500px) {
   .tabs button { min-width: 62px; padding-inline: 10px; font-size: 13px; }
   .tabs span { font-size: 11px; gap: 4px; }
   .tabs .sun { width: 15px; height: 15px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 960px), (pointer: coarse) {
+  .menu-toggle, .shell .icon-button, .shell form button { width: 44px; height: 44px; flex: none; }
+  .shell .copy { padding: 14px; margin-left: -14px; }
+  .shell .nav-row, .shell .followups button, .view-controls .resume { min-height: 44px; }
+  .tabs button { height: 44px; }
+  .availability, .landing-controls a, .contact a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .availability { gap: 10px; margin-top: 6px; }
+  .shell form { padding: 6px 6px 6px 16px; }
+  .shell .side-scroll { overscroll-behavior: contain; }
+  .shell .thread { padding-inline: clamp(16px, 5vw, 32px); }
+  .shell main { grid-template-columns: minmax(0, 1fr); }
+  .shell .dock { padding: 8px 14px 10px; }
+  .shell .dock p { margin-top: 6px; }
+  .shell .copy:active, .menu-toggle:active { background: #0000000d; }
+  .view-controls { padding-block: 8px; }
+  .tabs, .view-controls .resume { flex: none; }
+}
+@media (max-width: 380px) {
+  .view-controls { padding-inline: 8px; gap: 4px; }
   .tabs button { min-width: 52px; padding-inline: 7px; }
+  .view-controls .resume { padding-inline: 8px; }
   .view-controls .resume svg { display: none; }
 }
+@media (max-width: 340px) {
+  .tabs span { letter-spacing: 0; }
+  .tabs button { padding-inline: 6px; }
+  .contact { column-gap: 12px; }
+  .intro-wrap { padding-inline: 12px; }
+  .intro p { font-size: 16px; }
+  #projects, #experience { margin-inline: -8px; }
+}
+@media (max-height: 520px) {
+  .landing { margin-bottom: 2rem; padding-bottom: 0; }
+  .intro-wrap { padding-block: 12px; }
+  .intro { padding-block: 0; }
+  .intro h1 { font-size: min(9vw, 52px); }
+  .intro p { margin-top: 8px; font-size: 17px; }
+  .contact { margin-top: 6px; flex-wrap: wrap; gap: 0 16px; font-size: 14px; }
+  .local-time { padding-left: 0; }
+  .availability { margin-top: 0; }
+  .shell .brand { min-height: 48px; }
+  .shell .profile { margin-block: 0; padding-block: 6px; }
+  .shell .dock { padding-block: 4px; }
+  .shell .dock p { font-size: 11px; margin-top: 3px; }
+  .view-controls { padding-block: 4px; }
+}
+@media (min-width: 560px) and (max-height: 520px) {
+  .intro h1 > span { display: inline; }
+  .intro p { max-width: none; }
+  .local-time { padding-left: 16px; flex-basis: auto; border-left: 1px solid var(--rule); }
+}
+@media (hover: none) {
+  #projects [aria-hidden="true"].absolute { display: none; }
+}
 .stage {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --iris-center: 50% 50%;
   --iris-full: circle(140vmax at var(--iris-center));
   --iris-dot: circle(12px at var(--iris-center));
@@ -442,11 +508,11 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: #eae9e6;
+  background: var(--paper);
 }
 .stage > [role="tabpanel"] {
   position: absolute;
-  inset: 0;
+  inset: var(--safe-top) env(safe-area-inset-right, 0px) var(--safe-bottom) env(safe-area-inset-left, 0px);
   transform-origin: var(--iris-center);
   overflow: hidden;
 }
@@ -518,4 +584,85 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
 @keyframes irisOpen {
   from { clip-path: var(--iris-dot); transform: scale(.5); }
   to { clip-path: var(--iris-full); transform: scale(1); }
+}
+
+.work-heading {
+  --ink-line: #8963ce;
+  position: relative;
+  width: fit-content;
+  margin: 0 auto clamp(34px, 5vw, 64px);
+  padding-block: 6px 12px;
+  font: 400 clamp(36px, 7.7vw, 64px)/1.15 var(--serif);
+  letter-spacing: -.055em;
+  color: var(--ink);
+}
+.work-heading sup {
+  top: -.5em;
+  margin-left: .5em;
+  font: 500 clamp(11px, 1.5vw, 16px) ui-monospace, monospace;
+  letter-spacing: 0;
+  vertical-align: super;
+  color: var(--ink-line);
+}
+.work-heading svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 94%;
+  height: .24em;
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-heading.in-view svg { animation: underline .55s ease-out; }
+}
+@keyframes underline { from { stroke-dashoffset: 1; } }
+
+.internships {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  margin-bottom: 32px;
+}
+.internships article {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #2421191a;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #24211906;
+}
+.company-logo {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  border-bottom: 1px solid #24211912;
+}
+.company-logo img { object-fit: contain; padding-inline: 18%; }
+.job-details { padding: clamp(24px, 3vw, 36px); color: #50504d; line-height: 1.65; }
+.job-details h3 {
+  font-size: clamp(23px, 2.25vw, 28px);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.job-period { margin: 8px 0 22px; font-size: 14px; color: #696963; }
+.job-details strong { font-weight: 600; color: var(--ink); }
+@media (max-width: 900px) {
+  .internships { grid-template-columns: 1fr; }
+  .company-logo { max-height: 260px; }
+}
+@media (max-width: 480px) {
+  .job-details { padding: 22px 20px 26px; font-size: 15px; }
+  .job-period { font-size: 13px; margin-bottom: 16px; }
+}
+
+.shell[data-keyboard] {
+  .dock { padding-block: 4px; }
+  .dock p { display: none; }
+  .view-controls { padding-block: 2px; }
+  .transcript { padding-block: 12px; }
 }

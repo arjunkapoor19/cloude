@@ -1,10 +1,7 @@
 import type { Topic } from "./conversation";
 
-export const email = "mailto:ak831@snu.edu.in";
-export const github = "https://github.com/arjunkapoor19";
-export const linkedin = "https://www.linkedin.com/in/arjun-kapoor-8b540914b/";
-export const resume = "/Arjun-Kapoor.pdf";
-const store = "https://wall-street-posters.vercel.app";
+import { email, github, linkedin, projects, resume } from "./portfolio";
+export { email, github, linkedin, resume } from "./portfolio";
 
 function Lambda() {
   return <section>
@@ -31,8 +28,42 @@ export default function Answer({ topic }: { topic: Topic }) {
       </>;
     case "whyl":
       return <>
-        <p>Arjun’s favourite project is <strong>Whyl</strong>. It answers a question that comes up when you’re reading AI-generated code. <em>Why did the agent write this line?</em></p>
-        <p>Pick a line and Whyl shows the original prompt, the agent’s edits and the tests it ran. Arjun built it with Python and SQLite so the history stays on your machine.</p>
+        <p><strong>Whyl</strong> is Arjun’s favourite project. Ever found a strange line of AI-generated code and wondered what you asked for that made the agent write it?</p>
+        <p>Pick that line and Whyl takes you back to the original prompt, the edit, and the tests the agent ran. You can follow the whole session without digging through old chats.</p>
+      </>;
+    case "whylHow":
+      return <>
+        <p>Whyl reads the session logs your coding agents already keep. It turns prompts, edits, tool calls, and test runs into a shared timeline, then matches the edits against the file you have now.</p>
+        <p>Run <code>whyl blame shop.py:18</code> and you’ll see the turn that wrote line 18. Prefer clicking around? <code>whyl view</code> opens the same history in your browser.</p>
+      </>;
+    case "whylExample":
+      return <>
+        <p>In the Flask demo, one line replaces certain config values with <code>*****</code>. Why hide them?</p>
+        <p>Whyl traces that line to a request to stop secrets from appearing in logs. You can see opencode edit the file, add a test, and run the suite. All 23 tests passed.</p>
+      </>;
+    case "whylGit":
+      return <p><code>git blame</code> tells you which commit last changed a line. If you committed edits from three agents together, you’ll see your name on all of them. <strong>Whyl</strong> lets you look inside that commit and find the specific agent, prompt, and test run behind each recorded edit.</p>;
+    case "whylStack":
+      return <p>Arjun built Whyl in <strong>Python</strong> with <strong>SQLite</strong> for local history. Each agent has its own log format, so a small adapter translates it into the same set of events. That lets one viewer show sessions from several agents side by side.</p>;
+    case "whylAgents":
+      return <p>Whyl supports <strong>Claude Code, Codex, and opencode</strong>. You can use all three in the same file. Run <code>whyl blame shop.py</code> to see which agent wrote each line.</p>;
+    case "whylPrivacy":
+      return <p>Tracing works offline. Whyl stores history on your machine in <code>~/.whyl/history.db</code>. The optional <code>whyl explain</code> command asks your existing agent CLI for a summary, so that step can send data to its provider. You can skip it and still see the original records.</p>;
+    case "whylSetup":
+      return <>
+        <p>With Python 3.9+ and uv installed, run these commands in your terminal.</p>
+        <p><code className="break-all">uv tool install git+https://github.com/arjunkapoor19/whyl</code><br /><code>whyl setup</code></p>
+        <p>Setup adds hooks to capture edits made through shell commands. Then work with your agent as usual and run <code>whyl view</code> in the project to explore the changes.</p>
+      </>;
+    case "whylRepo":
+      return <p>Here’s <a href={github + "/whyl"} target="_blank" rel="noreferrer">Whyl on GitHub ↗</a>. It’s MIT-licensed. The README walks through a real Flask edit and shows how to run it locally.</p>;
+    case "whylLimits":
+      return <p>Whyl can only trace what the session records capture. If it can’t match a line, it marks it as <strong>untracked</strong>. Even with a match, the timeline shows what happened around the edit. You still have to judge whether the change made sense.</p>;
+    case "whylMore":
+      return <p>I don’t have that detail about Whyl. I can walk you through a real edit, explain how it tracks changes, or show you <a href={github + "/whyl"} target="_blank" rel="noreferrer">the source ↗</a>.</p>;
+    case "whylDemo":
+      return <>
+        <p>Here’s Whyl tracing a change in Flask back to the agent session that made it.</p>
         <figure>
           <video controls playsInline preload="none" poster="/whyl.png" src="/whyl.mp4"
             width={1000} height={626} aria-label="Whyl demo tracing a Flask change to its original prompt and tests" />
@@ -48,23 +79,37 @@ export default function Answer({ topic }: { topic: Topic }) {
     case "catalyst": return <Catalyst />;
     case "projects":
       return <>
-        <p>Three projects give a good picture of what Arjun likes to build.</p>
+        <p>Here are nine projects from Arjun’s portfolio. Pick one and I can tell you more about it.</p>
         <ul>
-          <li><a href={github + "/whyl"} target="_blank" rel="noreferrer">Whyl ↗</a> traces AI-written code back to the conversation and tests behind it.</li>
-          <li><a href={github + "/terramake"} target="_blank" rel="noreferrer">TerraMake ↗</a> generates and reviews Terraform configurations.</li>
-          <li><a href={store} target="_blank" rel="noreferrer">TheWallStreet ↗</a> is a poster store with checkout, inventory tracking and order management.</li>
+          {Object.values(projects).map(({ name, url, summary }) => (
+            <li key={name}>
+              {url ? <a href={url} target="_blank" rel="noreferrer">{name} ↗</a> : <strong>{name}</strong>}
+              {" · "}{summary.split(". ")[0].replace(/\.$/, "")}.
+            </li>
+          ))}
         </ul>
       </>;
     case "terra":
-      return <>
-        <p><strong>TerraMake</strong> helps developers write and check Terraform configurations. It scans for security issues and detects drift when deployed infrastructure differs from the configuration.</p>
-        <p>Arjun used feedback from users to improve its recommendations, reaching nearly 80% accuracy. <a href={github + "/terramake"} target="_blank" rel="noreferrer">Explore TerraMake ↗</a></p>
-      </>;
     case "store":
+    case "indorra":
+    case "dorm":
+    case "vault":
+    case "release":
+    case "flow":
+    case "cobi": {
+      const { name, summary, url } = projects[topic];
       return <>
-        <p>Arjun built <strong>TheWallStreet</strong> with Next.js, PostgreSQL and Supabase. It handles authentication, inventory, orders and Razorpay payments.</p>
-        <p><a href={store} target="_blank" rel="noreferrer">Visit the poster store ↗</a></p>
+        <p><strong>{name}</strong></p>
+        <p>{summary}</p>
+        {url && <p><a href={url} target="_blank" rel="noreferrer">Explore {name} ↗</a></p>}
       </>;
+    }
+    case "compare":
+      return <p><strong>Whyl</strong> helps developers investigate an edit that already happened. <strong>ReleasePilot</strong> helps teams decide whether to ship an agent change by checking for regressions and simulating failures.</p>;
+    case "backend":
+      return <p>Arjun has relevant backend experience. At CatalystIQ he built Python services, integrated APIs and improved data pipelines. For a concrete example of his project work, TheWallStreet handles inventory, orders and payments with Supabase and Razorpay.</p>;
+    case "thanks":
+      return <p>You’re welcome! If you’d like to follow up with Arjun, here’s <a href={email}>his email</a>.</p>;
     case "skills":
       return <>
         <p>Arjun uses Python for backend services and developer tools, TypeScript for web apps, and Terraform for cloud infrastructure.</p>

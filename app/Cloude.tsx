@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import ResumeLink from "./ResumeLink";
 import Answer, { email, github } from "./Answer";
 import { Icon, Sun, type IconName } from "./Icon";
-import { identify, newChat, suggestions, topics, type Chat, type Topic } from "./conversation";
+import { streamReply } from "./chatClient";
+import { identify, isDirect, newChat, suggestions, topics, type Chat, type Topic } from "./conversation";
 
 const explore: [Topic, IconName][] = [
   ["projects", "folder"], ["experience", "briefcase"], ["skills", "code"],
@@ -18,7 +19,8 @@ function readHistory(): History | null {
     const value = JSON.parse(sessionStorage.getItem(storageKey) ?? "null") as History;
     if (Array.isArray(value?.chats) && Number.isInteger(value.current) && value.chats[value.current]
       && value.chats.every(chat => Array.isArray(chat) && chat.length > 0 &&
-        chat.every(turn => Object.hasOwn(topics, turn.topic) && typeof turn.question === "string"))) {
+        chat.every(turn => Object.hasOwn(topics, turn.topic) && typeof turn.question === "string" &&
+          (turn.answer === undefined || typeof turn.answer === "string")))) {
       return value;
     }
   } catch { /* Storage is optional in private browsing. */ }
@@ -53,6 +55,9 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [draft, setDraft] = useState("");
+  const [pending, setPending] = useState<{ question: string; reply: string } | null>(null);
+  const active = useRef<AbortController | null>(null);
+  const shell = useRef<HTMLDivElement>(null);
   const thread = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -60,16 +65,40 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
   useEffect(() => {
     const saved = readHistory();
     if (saved) setHistory(saved);
+    return () => active.current?.abort();
   }, []);
 
   useEffect(() => {
-    if (chat.length === 1) thread.current!.scrollTop = 0;
+    // Mobile Safari can pan the visual viewport without resizing the layout
+    // viewport when the keyboard opens. Keep the composer in the visible area.
+    const viewport = window.visualViewport;
+    const panel = shell.current!;
+    if (!viewport) return;
+    function fitKeyboard() {
+      const { height, offsetTop, scale } = window.visualViewport!;
+      const parent = panel.parentElement!.getBoundingClientRect();
+      const keyboard = scale === 1 && window.innerHeight - height > 100;
+      panel.toggleAttribute("data-keyboard", keyboard);
+      panel.style.top = keyboard ? Math.max(0, offsetTop - parent.top) + "px" : "";
+      panel.style.bottom = keyboard ? Math.max(0, parent.bottom - offsetTop - height) + "px" : "";
+    }
+    fitKeyboard();
+    viewport.addEventListener("resize", fitKeyboard);
+    viewport.addEventListener("scroll", fitKeyboard);
+    return () => {
+      viewport.removeEventListener("resize", fitKeyboard);
+      viewport.removeEventListener("scroll", fitKeyboard);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (chat.length === 1 && !pending) thread.current!.scrollTop = 0;
     else thread.current!.querySelector("article:last-of-type")?.scrollIntoView({ block: "start" });
-  }, [chat]);
+  }, [chat, pending?.question]);
 
   useEffect(() => {
     if (drawer) close.current?.focus();
-    const media = window.matchMedia("(max-width: 800px)");
+    const media = window.matchMedia("(max-width: 960px)");
     const reset = () => setDrawer(false);
     media.addEventListener("change", reset);
     return () => media.removeEventListener("change", reset);
@@ -83,6 +112,9 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
   }
 
   function show(next: History) {
+    active.current?.abort();
+    active.current = null;
+    setPending(null);
     setHistory(next);
     setDraft("");
     dismiss();
@@ -90,9 +122,30 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
     catch { /* The in-memory conversation still works. */ }
   }
 
-  function ask(topic: Topic, question: string = topics[topic][1]) {
+  async function submit(question: string) {
+    if (!question || active.current) return;
+    const topic = identify(question, chat);
+    if (isDirect(question, topic)) return ask(topic, question);
+
+    const controller = new AbortController();
+    active.current = controller;
+    // Include the actual text of rich local answers, in the order the visitor saw.
+    const articles = thread.current!.querySelectorAll<HTMLElement>("article .prose");
+    const history = chat.slice(-6).map(({ question, answer }, i, turns) => ({
+      question,
+      answer: (answer ?? articles[articles.length - turns.length + i]?.innerText ?? "").slice(0, 2000),
+    }));
+    setDraft("");
+    setPending({ question, reply: "" });
+    const answer = await streamReply(question, history, controller.signal, reply => {
+      if (!controller.signal.aborted) setPending({ question, reply });
+    }).catch(() => undefined);
+    if (!controller.signal.aborted) ask(topic, question, answer);
+  }
+
+  function ask(topic: Topic, question: string = topics[topic][1], answer?: string) {
     const updated = [...chats];
-    updated[current] = [...chat, { topic, question }];
+    updated[current] = [...chat, { topic, question, answer }];
     show({ current, chats: updated });
   }
 
@@ -102,7 +155,7 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
   }
 
   return (
-    <div className={`shell ${collapsed ? "collapsed" : ""} ${drawer ? "drawer" : ""}`}
+    <div ref={shell} className={`shell ${collapsed ? "collapsed" : ""} ${drawer ? "drawer" : ""}`}
       onKeyDown={event => { if (event.key === "Escape") dismiss(); }}>
       {drawer && <div className="scrim" onClick={dismiss} />}
       <aside aria-label="Chat navigation">
@@ -139,7 +192,7 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
       <main inert={drawer}>
         <header className="view-controls">
           <button ref={toggle} className="icon-button open" aria-label="Open sidebar" onClick={() => {
-            if (window.matchMedia("(max-width: 800px)").matches) setDrawer(true);
+            if (window.matchMedia("(max-width: 960px)").matches) setDrawer(true);
             else setCollapsed(false);
           }}><Icon name="panel" /></button>
           <h1><span className="mobile-brand">Cloude</span><span className="desktop-title">Getting to know Arjun</span></h1>
@@ -150,37 +203,49 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
 
         <div ref={thread} className="thread" role="region" aria-label="Conversation" tabIndex={0}>
           <div className="transcript" key={current} aria-live="polite" aria-relevant="additions">
-            {chat.map(({ topic, question }, i) => (
+            {chat.map(({ topic, question, answer }, i) => (
               <article key={i} aria-label={question}>
                 <div className="question">{question}</div>
                 <div className="answer">
                   <Sun />
-                  <div className="prose"><Answer topic={topic} /></div>
+                  <div className="prose">{answer
+                    ? <p className="whitespace-pre-wrap">{answer}</p>
+                    : <Answer topic={topic} />}</div>
                   <CopyAnswer />
                 </div>
               </article>
             ))}
-            <div className="followups" key={chat.length}>
+            {pending ? (
+              <article aria-label={pending.question} aria-busy="true">
+                <div className="question">{pending.question}</div>
+                <div className="answer">
+                  <Sun />
+                  <div className="prose whitespace-pre-wrap">{pending.reply || "Thinking…"}</div>
+                </div>
+              </article>
+            ) : <div className="followups" key={chat.length}>
               <h2>Suggested questions</h2>
               {suggestions(chat).map(topic => (
                 <button key={topic} onClick={() => ask(topic)}>
                   {topics[topic][1]}<Icon name="arrow" />
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
         </div>
         <div className="dock">
           <form onSubmit={event => {
             event.preventDefault();
-            const text = draft.trim();
-            if (text) ask(identify(text), text);
+            if (window.matchMedia("(pointer: coarse)").matches) {
+              event.currentTarget.querySelector("input")?.blur();
+            }
+            void submit(draft.trim());
           }}>
-            <input aria-label="Ask about Arjun" placeholder="Ask about Arjun…" autoComplete="off"
-              maxLength={500} value={draft} onChange={event => setDraft(event.target.value)} />
-            <button type="submit" disabled={!draft.trim()} aria-label="Send message"><Icon name="up" /></button>
+            <input enterKeyHint="send" aria-label="Ask about Arjun" placeholder="Ask about Arjun…" autoComplete="off"
+              readOnly={!!pending} maxLength={500} value={draft} onChange={event => setDraft(event.target.value)} />
+            <button type="submit" disabled={!!pending || !draft.trim()} aria-label="Send message"><Icon name="up" /></button>
           </form>
-          <p>Cloude uses prepared answers from Arjun’s résumé and projects.</p>
+          <p>Cloude generates content from Arjun's résumé and projects..</p>
         </div>
       </main>
     </div>

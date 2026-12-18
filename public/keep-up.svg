@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="360" viewBox="0 0 324 360">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#c9c9c5"/><stop offset=".64" stop-color="#f6f5f1"/><stop offset="1" stop-color="#d1d1cb"/>
+    </linearGradient>
+    <linearGradient id="marble">
+      <stop stop-color="#aaa9a4"/><stop offset=".1" stop-color="#d8d7d2"/><stop offset=".3" stop-color="#f7f6f1"/>
+      <stop offset=".62" stop-color="#e6e5df"/><stop offset=".88" stop-color="#bdbcb6"/><stop offset="1" stop-color="#979690"/>
+    </linearGradient>
+    <linearGradient id="ledge" x2="0" y2="1">
+      <stop stop-color="#faf9f5"/><stop offset=".38" stop-color="#dbdad5"/><stop offset=".45" stop-color="#aaa9a2"/>
+      <stop offset=".67" stop-color="#edede9"/><stop offset="1" stop-color="#b6b5af"/>
+    </linearGradient>
+    <pattern id="flutes" width="5" height="100" patternUnits="userSpaceOnUse">
+      <path stroke="#81817b" stroke-width=".8" d="M1 0v100"/><path stroke="#fff" d="M2 0v100"/>
+    </pattern>
+    <pattern id="tiles" width="36" height="18" patternUnits="userSpaceOnUse">
+      <rect width="36" height="18" fill="#eae9e4"/>
+      <path d="M18 0 36 9 18 18 0 9Z" fill="#d3d2cc"/>
+      <path d="M18 5 20 8 26 9 20 10 18 13 16 10 10 9 16 8Z" fill="#aaa9a3"/>
+      <path d="M0 0H36V18H0Z M18 0 36 9 18 18 0 9Z" fill="none" stroke="#fff" stroke-width=".65"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="leaves" x="-25%" y="-20%" width="150%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="tree">
+      <path d="M0 0 Q-5 -46 2 -115 L5 -115 Q0 -48 6 0Z" fill="#979994"/>
+      <g filter="url(#leaves)">
+        <path d="M-4 -16 Q-19 -26 -12 -58 Q-14 -84 0 -128 Q14 -103 13 -68 Q23 -39 8 -15Z" fill="#92948e"/>
+        <path d="M0 -123 Q-16 -63 -5 -20 L4 -29 -2 -42 6 -69 -1 -64 4 -86Z" fill="#b4b6af"/>
+        <path d="M4 -86 10 -69 8 -40 13 -51 11 -19 1 -14 5 -48 1 -41Z" fill="#777a73"/>
+      </g>
+    </g>
+    <g id="rosette" stroke="#aaa9a3" stroke-width="1" fill="#e3e2dc">
+      <circle r="15"/><circle r="12" fill="#cac9c3"/>
+      <path d="M0 -12Q5 -8 2 -3Q8 -6 12 0Q8 6 2 3Q5 8 0 12Q-5 8 -2 3Q-8 6 -12 0Q-8 -6 -2 -3Q-5 -8 0 -12Z"/>
+      <circle r="3"/>
+    </g>
+    <g id="column">
+      <path d="M-17 135H17L21 286H-21Z" fill="url(#marble)" stroke="#a6a69f"/>
+      <path d="M-15 141H15L18 281H-18Z" fill="url(#flutes)" opacity=".55"/>
+      <path d="M-25 113H25L16 138H-16Z" fill="url(#marble)"/>
+      <use href="#rosette" transform="translate(-16 123) scale(.6)"/>
+      <use href="#rosette" transform="translate(16 123) scale(.6)"/>
+      <path d="M-11 114Q-10 127 0 135Q10 127 11 114L0 124Z" stroke="#afaea9" fill="#e9e8e2"/>
+      <g fill="url(#ledge)" stroke="#a09f99" stroke-width=".6">
+        <rect x="-29" y="106" width="58" height="10" rx="1"/>
+        <rect x="-19" y="134" width="38" height="7" rx="2"/>
+        <rect x="-23" y="281" width="46" height="8" rx="3"/>
+        <rect x="-26" y="288" width="52" height="9"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="324" height="300" fill="url(#sky)"/>
+  <circle cx="207" cy="138" r="34" fill="#faf9f5" opacity=".85"/>
+  <path fill="#dadbd6" d="M0 208 44 152 65 163 104 121 136 169 151 162 186 196 229 160 244 171 303 119 324 192V300H0Z"/>
+  <path fill="#f6f6f3" d="M78 149 104 121 128 157 107 138 111 151 101 140 85 157 94 140Z"/>
+  <path fill="#c0c2bd" d="M0 188 63 177 105 216 134 199 162 213 178 204 208 218 276 162 324 184V300H0Z"/>
+  <path fill="#aeb1ac" d="M0 173Q86 208 164 242Q234 198 324 195V300H0Z"/>
+  <path fill="#eff0eb" d="M0 236H324V300H0Z"/>
+  <path stroke="#bbbbb6" d="M121 240h97m-112 5h52m-9 5h97m-139 6h71m5 6h68m-147 6h26m4 6h88"/>
+  <path d="M0 224Q50 208 146 276L176 300H0ZM324 204Q245 238 162 298H324Z" fill="#9a9d95"/>
+  <use href="#tree" transform="translate(97 270) scale(.46)"/>
+  <use href="#tree" transform="translate(71 285) scale(.8)"/>
+  <use href="#tree" transform="translate(40 294) scale(1.04 1.36)"/>
+  <use href="#tree" transform="translate(223 265) scale(.35)"/>
+  <use href="#tree" transform="translate(261 282) scale(.63 .93)"/>
+  <use href="#tree" transform="translate(291 294) scale(1.1 1.19)"/>
+  <path fill="none" stroke="#858780" stroke-width="1.5" d="M155 106q6 0 9 5 3-6 10-6m-42-10q5 0 7 4 3-4 7-4"/>
+  <path fill="#d0d0ca" d="M0 0H324V112H297C280 -16 44 -16 27 112H0Z"/>
+  <g fill="none" stroke="#aaa9a3">
+    <path id="arch" d="M20 112C38 -25 286 -25 304 112" stroke-width="23"/>
+    <path d="M20 112C38 -25 286 -25 304 112" stroke="#e7e6e0" stroke-width="18"/>
+    <path d="M20 112C38 -25 286 -25 304 112" stroke-width="8"/>
+    <path d="M20 112C38 -25 286 -25 304 112" stroke="#f3f2ed" stroke-width="5"/>
+    <path d="M20 112C38 -25 286 -25 304 112" stroke-width="3" stroke-dasharray="2 4"/>
+  </g>
+  <use href="#rosette" x="33" y="26"/><use href="#rosette" x="291" y="26"/>
+  <path d="M149 0H175L170 29H154Z" stroke="#a6a6a0" fill="url(#marble)"/>
+  <rect width="324" height="7" fill="url(#ledge)"/>
+  <rect width="324" height="63" y="297" fill="url(#tiles)"/>
+  <rect width="324" height="6" y="295" fill="url(#ledge)"/>
+  <use href="#column"/><use href="#column" x="324"/>
+  <rect width="324" height="360" filter="url(#grain)" opacity=".28"/>
+  <rect width="324" height="360" fill="#faf9f5" opacity=".32"/>
+</svg>
