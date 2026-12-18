@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   icons: { icon: "/ak.ico" },
-  title: "Arjun Kapoor — Home & Ask Cloude",
+  title: "Arjun Kapoor - DevOPs Engineer",
   description: "Explore Arjun Kapoor’s projects, engineering internships and skills or ask Cloude about his work.",
 };
 
