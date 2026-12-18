@@ -1,1 +1,5 @@
-export default { devIndicators: false };
+export default {
+  devIndicators: false,
+  outputFileTracingRoot: process.cwd(),
+  turbopack: { root: process.cwd() },
+};
