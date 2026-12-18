@@ -429,7 +429,7 @@ button:focus-visible, a:focus-visible, .thread:focus-visible {
   .shell header .resume svg { display: none; }
 }
 .stage {
-  --iris-center: clamp(56px, 16vw, 280px) calc(100% - clamp(64px, 22dvh, 240px));
+  --iris-center: 50% 50%;
   --iris-full: circle(140vmax at var(--iris-center));
   --iris-dot: circle(12px at var(--iris-center));
   --iris-close-time: 390ms;
