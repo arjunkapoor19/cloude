@@ -65,9 +65,6 @@ export default function Home() {
                 <a href="https://www.linkedin.com/in/arjun-kapoor-8b540914b/">LinkedIn <Icon name="external" /></a>
                 <NoidaTime />
               </div>
-              <a href={email} className="availability">
-                <span aria-hidden="true" />Open to work
-              </a>
             </div>
           </div>
           <div className="landing-controls">
