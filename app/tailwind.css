@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+.landing {
+  width: min(92%, 1340px);
+  min-height: 100svh;
+  margin: 0 auto 4rem;
+  padding: clamp(18px, 4svh, 42px) 0 12px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #282726;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.landing-nav, .landing-nav nav, .availability, .contact, .landing-controls {
+  display: flex;
+  align-items: center;
+}
+.landing-nav {
+  justify-content: space-between;
+  margin-inline: 5%;
+  padding: 10px 16px 10px 32px;
+  border-radius: 100px;
+  background: white;
+  box-shadow: 0 3px 24px #2427380d, 0 2px 5px #24273812;
+  font-size: 16px;
+  color: #474747;
+}
+.landing-nav nav { gap: clamp(20px, 3vw, 50px); }
+.availability { gap: 10px; }
+.availability span {
+  width: 9px;
+  height: 9px;
+  background: #20b278;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #20b27818;
+}
+.resume {
+  padding: 10px 28px;
+  border-radius: 50px;
+  background: #323232;
+  color: white;
+}
+.landing a { transition: color 160ms, background-color 160ms; }
+.landing a:hover { color: #1864d8; }
+.landing .resume:hover { color: white; background: #1864d8; }
+.landing :focus-visible {
+  outline: 2px solid #1864d8;
+  outline-offset: 4px;
+}
+
+.intro-wrap {
+  display: grid;
+  place-items: center;
+  padding-block: 150px;
+}
+.intro { width: fit-content; max-width: 100%; text-align: center; padding: 24px 0; }
+.intro h1 {
+  font: 400 clamp(56px, 6.9vw, 108px)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -.055em;
+}
+.intro h1 span { position: relative; white-space: nowrap; }
+.intro svg {
+  position: absolute;
+  width: .45em;
+  right: -.41em;
+  top: .04em;
+  fill: none;
+  stroke: #f09233;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.intro p {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -.025em;
+  line-height: 1.6;
+  color: #444;
+  margin: 18px auto 0;
+  text-wrap: balance;
+}
+.intro p a {
+  white-space: nowrap;
+  color: #1670da;
+  border-bottom: 2px dashed #4299fc;
+}
+.intro p a + a { color: #8060bd; border-color: #b7a0ed; }
+.intro p a:hover { border-bottom-style: solid; }
+.contact { justify-content: center; gap: 28px; margin-top: 28px; font-size: 15px; color: #525252; }
+.landing-controls { justify-content: center; position: relative; min-height: 44px; color: #686868; }
+.landing-controls a { font-style: italic; }
+
+@media (max-width: 720px) {
+  .intro-wrap { padding-block: 112px; }
+  .landing-nav { margin: 0; padding: 9px 12px; font-size: clamp(11px, 3.1vw, 15px); }
+  .landing-nav nav { gap: 2.6vw; }
+  .resume { padding: 7px 10px; }
+  .availability { gap: 6px; }
+  .availability span { width: 6px; height: 6px; }
+  .intro h1 { font-size: 12.4vw; }
+  .intro h1 span { display: block; width: fit-content; margin: auto; }
+  .intro p { max-width: 19em; font-size: clamp(17px, 4.8vw, 22px); }
+  .contact { font-size: 14px; gap: 5vw; }
+}

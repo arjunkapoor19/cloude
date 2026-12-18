@@ -1,0 +1,233 @@
+%-------------------------
+% Resume in Latex
+% Author : Arjun Kapoor
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+\vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1.5pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubheadingDPS}[6]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+      \textit{\small #5} & \textit{\small #6}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    \textbf{\Huge \scshape Arjun Kapoor} \\ \vspace{1pt}
+    \ +91-9999399636 $|$ \href{mailto:ak831@snu.edu.in}{\underline{ak831@snu.edu.in}} $|$ 
+    \href{https://www.linkedin.com/in/arjun-kapoor-8b540914b/}{\underline{Linkedin}} $|$
+    \href{https://github.com/arjunkapoor19}{\underline{Github}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+      {Shiv Nadar University}{Greater Noida}
+      {Bachelor of Technology in Computer Science GPA: 7.78}{August 2024 -- May 2028}
+       \resumeItem{\textbf{Relevant Courses: Data Structures and Algorithms, Object Oriented Programming, Cloud Computing}}
+  \resumeSubheadingDPS
+      {Delhi Public School Indirapuram}{Indirapuram, Uttar Pradesh}
+      {Class 10 Percentage: 96\%}{ April 2021}
+      {Class 12 Percentage: 82.6\%}{ April 2023}
+
+  \resumeSubHeadingListEnd
+
+%-----------PROGRAMMING SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+\small{\item{
+\textbf{Programming Languages:} Python, Java, C, JavaScript, TypeScript, SQL \\
+
+\textbf{Frameworks \& Libraries:} React, Next.js, Node.js, Express.js, tRPC, Tailwind CSS \\
+
+\textbf{Databases:} PostgreSQL, MongoDB, Firebase Firestore, Supabase \\
+
+\textbf{Cloud \& DevOps:} AWS, Docker, Terraform, Jenkins, CI/CD \\
+
+\textbf{Developer Tools:} Git, Linux, VS Code \\
+
+\textbf{Data \& Machine Learning:} NumPy, Pandas, LangChain, LangGraph
+}}
+\end{itemize}
+
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+    {DevOps Engineer Intern}{December 2025 -- March 2026}
+    {LambdaTest (Rebranded to TestMuAI)}{Remote / Noida, India}
+    \resumeItemListStart
+
+        \resumeItem{Automated and standardized AWS infrastructure using Terraform, importing and reconciling 23+ existing CloudFront distributions and S3 resources eliminating configuration drift and improving infrastructure consistency and deployment reliability.}
+        \resumeItem{Engineered and troubleshot production AWS infrastructure across S3, CloudFront, DNS, TLS, and CI/CD for the launch of LambdaTest’s AI agent, while provisioning ESXi-based machines for the development team.}
+        \resumeItem{Contributed to the LambdaTest to TestMuAI infrastructure migration and production rollout, automating domain/DNS transitions and deployment workflows; also assisted with Linux administration.}
+
+    \resumeItemListEnd
+
+    \resumeSubheading
+        {Software Development Intern}{May 2025 -- September 2025}
+        {CatalystIQ}{Gurgaon, India}
+        \resumeItemListStart
+
+        \resumeItem{Developed backend services and ML-powered recruitment workflows for an enterprise AI platform using Python, building data preprocessing pipelines, API integrations, and performance optimizations that reduced hiring cycle time by 65\%.}
+    \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+
+    \resumeProjectHeading
+        {\textbf{Whyl - AI Coding Agent Provenance \& History} $|$ \href{https://github.com/arjunkapoor19/whyl}{\underline{Github}}}{October 2026}
+        \resumeItemListStart
+            \resumeItem{Built a local-first provenance and history tool for AI coding agents, tracing code changes to agent sessions, prompts, tool activity, and execution context through a canonical event model, enabling developers to investigate why agentic code was written or modified.}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\textbf{TerraMake - AI Infrastructure Intelligence Platform} $|$ \href{https://github.com/arjunkapoor19/terramake}{\underline{Github}}}{April 2026}
+        \resumeItemListStart
+            \resumeItem{Built an AI-powered Terraform intelligence platform for infrastructure generation, security scanning, drift detection, and best-practice validation, achieving nearly 80\% recommendation accuracy through iterative user feedback.}
+        \resumeItemListEnd
+
+    \resumeProjectHeading
+        {\textbf{TheWallStreet - Full-Stack E-Commerce Platform} $|$ \href{https://wall-street-posters.vercel.app}{\underline{Link}}}{April 2025}
+        \resumeItemListStart
+            \resumeItem{Built and deployed a full-stack e-commerce platform using Next.js, PostgreSQL, and Supabase, integrating Razorpay payments, authentication, inventory, and order management with performance optimizations including SSR, lazy loading, and code splitting.}
+        \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%-----------LEADERSHIP & POSITIONS-----------
+\section{Leadership \& Positions}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Secretary}{April 2026 -- April 2027}
+{Entrepreneurship Cell, Shiv Nadar University}{Greater Noida, India}
+
+
+\resumeSubheading
+{Tech Lead}{August 2025 -- April 2026}
+{Entrepreneurship Cell, Shiv Nadar University}{Greater Noida, India}
+
+
+\resumeSubHeadingListEnd
+
+
+
+%-------------------------------------------
+\end{document}
