@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Answer, { email, github, resume } from "./Answer";
+import ResumeLink from "./ResumeLink";
+import Answer, { email, github } from "./Answer";
 import { Icon, Sun, type IconName } from "./Icon";
 import { identify, newChat, suggestions, topics, type Chat, type Topic } from "./conversation";
 
@@ -136,7 +137,7 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
       </aside>
 
       <main inert={drawer}>
-        <header>
+        <header className="view-controls">
           <button ref={toggle} className="icon-button open" aria-label="Open sidebar" onClick={() => {
             if (window.matchMedia("(max-width: 800px)").matches) setDrawer(true);
             else setCollapsed(false);
@@ -144,7 +145,7 @@ export default function Cloude({ switcher }: { switcher: React.ReactNode }) {
           <h1><span className="mobile-brand">Cloude</span><span className="desktop-title">Getting to know Arjun</span></h1>
           {switcher}
           <a className="github" href={github} target="_blank" rel="noreferrer">GitHub <Icon name="external" /></a>
-          <a className="resume" href={resume} target="_blank" rel="noreferrer"><Icon name="file" />Résumé</a>
+          <ResumeLink />
         </header>
 
         <div ref={thread} className="thread" role="region" aria-label="Conversation" tabIndex={0}>

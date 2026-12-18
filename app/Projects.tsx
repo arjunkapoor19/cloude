@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import Image from "next/image";
 
 const projects = [
@@ -43,7 +44,7 @@ export default function Projects() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-5xl font-medium tracking-[-0.065em] sm:text-7xl">
             <a className="group inline-flex items-center gap-3 hover:text-blue-700" href="https://github.com/arjunkapoor19/whyl">
-              Whyl <span className="text-[0.55em] motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+              Whyl <span className="text-[0.55em] motion-safe:transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"><Icon name="external" /></span>
             </a>
           </h2>
           <p className="text-sm text-zinc-600">Developer tools &nbsp; / &nbsp; Python · SQLite</p>
@@ -65,7 +66,7 @@ export default function Projects() {
                 {category}<span className="lg:hidden"> &nbsp;/&nbsp; {stack}</span>
               </span>
               <span className="hidden text-sm text-zinc-600 lg:block">{stack}</span>
-              <span aria-hidden="true" className="col-start-2 row-start-1 text-3xl motion-safe:transition-transform group-hover:rotate-45 lg:col-auto lg:row-auto">↗</span>
+              <span aria-hidden="true" className="col-start-2 row-start-1 text-3xl motion-safe:transition-transform group-hover:rotate-45 lg:col-auto lg:row-auto"><Icon name="external" /></span>
               <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-[47%] z-10 hidden w-56 -translate-x-1/2 -translate-y-1/2 scale-90 -rotate-6 opacity-0 shadow-xl motion-safe:transition-all motion-safe:duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:block">
                 {preview}
               </div>

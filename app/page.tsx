@@ -1,5 +1,9 @@
+import ResumeLink from "./ResumeLink";
+import MainNav from "./MainNav";
+import { Icon } from "./Icon";
 import Tabs, { ViewSwitch } from "./Tabs";
 import Projects from "./Projects";
+import type { CSSProperties } from "react";
 
 const jobs = [
   {
@@ -16,48 +20,62 @@ const jobs = [
   },
 ];
 
-function Heading({ number, children }: { number: string; children: string }) {
-  return (
-    <h2 className="flex items-center gap-4 border-b border-black/15 pb-5 text-2xl font-semibold tracking-tight">
-      <span className="font-mono text-xs font-normal tracking-normal text-blue-700">/{number}</span>
-      {children}
-    </h2>
-  );
-}
-
 const email = "mailto:ak831@snu.edu.in";
 const social = "inline-flex items-center gap-1 font-medium hover:text-blue-700 hover:underline underline-offset-4";
+
+function Greeting() {
+  const intro = "Hi, I'm";
+  const name = "Arjun Kapoor";
+  let elapsed = 0;
+  let previous = "";
+
+  function letters(text: string) {
+    return Array.from(text, (letter, index) => {
+      const duration = !previous ? 300 : previous === "," ? 280 : 85;
+      const timing = { "--start": `${elapsed}ms`, "--duration": `${duration}ms` };
+      elapsed += duration;
+      previous = letter;
+      return <span key={index} className="letter" style={timing as CSSProperties}>{letter}</span>;
+    });
+  }
+
+  const opening = letters(intro);
+  const signature = letters(name);
+  return (
+    <h1 aria-label={`${intro} ${name}`} style={{ "--typed": `${elapsed}ms` } as CSSProperties}>
+      <span aria-hidden="true">{opening}</span>{" "}
+      <span aria-hidden="true" className="signature">
+        {signature}
+        <svg viewBox="0 0 42 42">
+          <path d="M5 22Q7 15 6 6M15 26Q23 15 28 12M21 36Q30 33 39 34" />
+        </svg>
+      </span>
+    </h1>
+  );
+}
 
 export default function Home() {
   return (
     <Tabs>
       <main id="top">
         <section className="landing" aria-label="Introduction">
-          <header className="landing-nav">
-            <a href="#top" className="monogram" aria-label="Arjun Kapoor home">
-              <svg viewBox="0 0 50 32" width="50" height="32" fill="currentColor" aria-hidden="true">
-                <path fillRule="evenodd" d="M0 32 14 0H21L30 32H23L21 25H10L7 32ZM12.5 19H19.5L16.8 9Z" />
-                <path d="M23 16 36 0H44L31 15 50 32H40L24 18Z" />
-              </svg>
-            </a>
-            <ViewSwitch current="home" />
-            <nav aria-label="Main">
+          <div className="view-controls">
+            <MainNav>
               <a href="#experience">Experience</a>
               <a href="#projects">Projects</a>
-              <a className="resume" href="/Arjun-Kapoor.pdf">Résumé ↗</a>
-            </nav>
-          </header>
+            </MainNav>
+            <ViewSwitch current="home" />
+            <ResumeLink />
+          </div>
 
           <div className="intro-wrap">
             <div className="intro">
-              <h1>Hi, I’m <span>Arjun Kapoor<svg viewBox="0 0 42 42" aria-hidden="true">
-                <path d="M5 22Q7 15 6 6M15 26Q23 15 28 12M21 36Q30 33 39 34" />
-              </svg></span></h1>
+              <Greeting />
               <p>I build <a href="#projects">developer tools</a> and <a href="#experience">cloud infrastructure</a>.</p>
               <div className="contact">
-                <a href={email}>Email me ↗</a>
-                <a href="https://github.com/arjunkapoor19">GitHub ↗</a>
-                <a href="https://www.linkedin.com/in/arjun-kapoor-8b540914b/">LinkedIn ↗</a>
+                <a href={email}>Email me <Icon name="external" /></a>
+                <a href="https://github.com/arjunkapoor19">GitHub <Icon name="external" /></a>
+                <a href="https://www.linkedin.com/in/arjun-kapoor-8b540914b/">LinkedIn <Icon name="external" /></a>
               </div>
               <a href={email} className="availability">
                 <span aria-hidden="true" />Open to work
@@ -65,13 +83,13 @@ export default function Home() {
             </div>
           </div>
           <div className="landing-controls">
-            <a href="#experience">Scroll ↓</a>
+            <a href="#experience">Scroll <Icon name="down" /></a>
           </div>
         </section>
 
         <div className="mx-auto max-w-6xl px-6 sm:px-12">
           <section id="experience" className="scroll-mt-8">
-            <Heading number="01">Experience</Heading>
+            <h2 className="border-b border-black/15 pb-5 text-2xl font-semibold tracking-tight">Experience</h2>
             {jobs.map(job => (
               <article key={job.company} className="grid gap-3 border-b border-black/10 py-7 md:grid-cols-[1fr_2fr_auto] md:gap-7">
                 <h3 className="text-xl font-semibold tracking-tight">{job.company}</h3>
@@ -85,9 +103,9 @@ export default function Home() {
           </section>
 
           <Projects />
-          <footer className="mt-12 flex flex-wrap justify-between gap-4 border-t border-black/15 py-8 text-sm">
-            <a className={social} href={email}>ak831@snu.edu.in ↗</a>
-            <a className={social} href="#top">Back to top ↑</a>
+          <footer className="flex flex-wrap justify-between gap-4 py-8 text-sm">
+            <a className={social} href={email}>ak831@snu.edu.in <Icon name="external" /></a>
+            <a className={social} href="#top">Back to top <Icon name="up" /></a>
           </footer>
         </div>
       </main>
